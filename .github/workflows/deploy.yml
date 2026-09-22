@@ -1,0 +1,59 @@
+# Publica el sitio en GitHub Pages con cada empujón a main.
+#
+# El proyecto vive en web/, así que todo se ejecuta desde ahí. Se usa el
+# despliegue por artefacto (no la rama gh-pages): Pages debe estar configurado
+# en Settings → Pages → Source: GitHub Actions.
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Lo que el despliegue por artefacto necesita para hablar con Pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Si llegan dos empujones seguidos, se publica el último y no se pisan entre sí.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Construir
+        run: npm run build
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+  publicar:
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v4

@@ -167,6 +167,23 @@ em {
   color: var(--lima);
 }
 
+/* Salir de la sesión: se lee como un enlace más de la barra, pero es un botón. */
+.nav-salir {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--hoja);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.nav-salir:hover {
+  color: var(--lima);
+}
+
 @media (max-width: 720px) {
   .nav-sede {
     display: none;
@@ -178,6 +195,12 @@ em {
   .nav-links {
     gap: 0.9rem;
     flex-shrink: 0;
+  }
+  /* Los enlaces no ceden, así que el que cede es el nombre: se recorta. */
+  .nav-logo {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
 

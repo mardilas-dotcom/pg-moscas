@@ -31,6 +31,7 @@ Si un dato del sitio contradice al documento maestro, gana el documento.
 | `/ruta` | Las 4 estaciones, el mapa, el pasaporte, los perfiles | Papel cálido |
 | `/docentes` | Guiones por perfil, módulos, evaluación · puerta a MSNDatos | Papel cálido |
 | `/msndatos` | Explorador técnico por niveles biológicos, análogo a ePlant | Papel cálido |
+| `/entrar` | La puerta: sin sesión, todas las demás rutas devuelven aquí | Papel cálido |
 
 Las dos caras comparten la paleta de papel: es una sola plataforma, no dos productos.
 Lo que las distingue es la densidad — MSNDatos trae barra lateral de niveles, selector
@@ -72,6 +73,30 @@ reconstruye el ciclo. El instrumento de evaluación *es* el contenido que se apr
 | E4 El ciclo se cierra | Adulto | Emerjo: cierro el ciclo y siembro el futuro |
 
 Esa frase (`metafora` en `data/ruta.js`) encabeza cada estación. No es decoración.
+
+## La puerta
+
+Todo el sitio está detrás de una entrada (`src/sesion.jsx`, `pages/Entrar.jsx`).
+Sin sesión, cualquier ruta devuelve a `/entrar`; la guardia es `RutaProtegida` en
+`App.jsx` y envuelve **todas** las rutas menos la puerta misma. Al añadir una ruta
+nueva hay que envolverla también, o queda abierta.
+
+La guardia recuerda a dónde iba quien llamó (`state.desde`) para llevarlo ahí apenas
+entre: un enlace compartido a `/ruta` o a `/msndatos?nivel=…` sigue llevando a su
+sitio después de la contraseña.
+
+**Es una cortina, no seguridad.** El sitio se publica como archivos estáticos: el
+usuario y la contraseña viajan dentro del paquete y quien mire el código los
+encuentra. No poner nada detrás de esta puerta que no pueda ser visto. Para
+protección de verdad hace falta un servidor que verifique del lado de allá.
+
+## Publicación
+
+`.github/workflows/deploy.yml` construye y publica en GitHub Pages con cada empujón
+a `main`. El sitio cuelga del nombre del repositorio, así que `vite.config.js`
+declara `base: '/pg-moscas/'`: si el repositorio se renombra o se pasa a un dominio
+propio, esa línea cambia. El enrutado es `HashRouter`, así que no hacen falta
+reescrituras ni un `404.html`.
 
 ## Reglas del proyecto
 

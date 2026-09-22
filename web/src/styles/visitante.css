@@ -1952,6 +1952,151 @@
 }
 
 /* ══════════════════════════════════════════════════════════════════════
+   LA PUERTA — pantalla de entrada
+   ══════════════════════════════════════════════════════════════════════ */
+
+.vis-entrada {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.vis-entrada-caja {
+  width: 100%;
+  max-width: 400px;
+  padding: 2.2rem 2rem 2.4rem;
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-carta);
+  text-align: center;
+}
+
+.vis-entrada-mosca {
+  width: clamp(110px, 32vw, 150px);
+  margin-bottom: 0.4rem;
+}
+
+.vis-entrada-sede {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+
+.vis-entrada-titulo {
+  margin-top: 0.4rem;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  font-variation-settings: 'SOFT' 40, 'WONK' 1;
+  font-size: 1.45rem;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--tinta);
+}
+
+.vis-entrada-bajada {
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--tinta-2);
+}
+
+.vis-entrada-form {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 1.8rem;
+  text-align: left;
+}
+
+/* Las celdas de rejilla no encogen por debajo de su contenido si no se les dice. */
+.vis-entrada-form > * {
+  min-width: 0;
+}
+
+.vis-entrada-form label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--tinta-2);
+}
+
+.vis-entrada-form input {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  margin-bottom: 0.8rem;
+  border: 2px solid var(--borde-fuerte);
+  border-radius: 12px;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: inherit;
+  /* 1rem justo: por debajo de 16px el navegador móvil hace zoom al enfocar. */
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.vis-entrada-form input:focus-visible {
+  outline: none;
+  border-color: var(--verde);
+  box-shadow: 0 0 0 3px rgba(45, 92, 66, 0.18);
+}
+
+.vis-entrada-form .vis-boton {
+  justify-content: center;
+  margin-top: 0.3rem;
+}
+
+.vis-entrada-error {
+  margin-bottom: 0.9rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 12px;
+  background: rgba(168, 42, 68, 0.1);
+  color: var(--adulto);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+/* El botón de salir viaja con los enlaces de la barra y se comporta como ellos. */
+.vis-nav-salir {
+  display: block;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--borde-fuerte);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tinta-2);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.vis-nav-salir:hover {
+  background: var(--papel-2);
+  color: var(--tinta);
+}
+
+@media (max-width: 760px) {
+  /* Cinco pastillas no caben en una línea en un teléfono: se envuelven, porque
+     desbordar empujaría el ancho de la página. */
+  .vis-nav,
+  .vis-nav-enlaces {
+    flex-wrap: wrap;
+  }
+  .vis-nav-enlaces {
+    justify-content: flex-end;
+    row-gap: 0.3rem;
+  }
+  .vis-nav-salir {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.78rem;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
    ACCESIBILIDAD — respeta a quien pide menos movimiento
    ══════════════════════════════════════════════════════════════════════ */
 

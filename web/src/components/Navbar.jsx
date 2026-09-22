@@ -1,5 +1,7 @@
 import { NavLink } from 'react-router-dom'
 
+import { useSesion } from '../sesion.jsx'
+
 /**
  * Barra superior de MSNDatos.
  *
@@ -8,6 +10,7 @@ import { NavLink } from 'react-router-dom'
  * apuntan siempre de vuelta al sitio, porque a MSNDatos se entra desde ahí.
  */
 export default function Navbar() {
+  const { salir } = useSesion()
   const clase = ({ isActive }) => (isActive ? 'activo' : undefined)
 
   return (
@@ -36,6 +39,11 @@ export default function Navbar() {
           <NavLink to="/msndatos" className={clase}>
             MSNDatos
           </NavLink>
+        </li>
+        <li>
+          <button type="button" className="nav-salir" onClick={salir}>
+            Salir
+          </button>
         </li>
       </ul>
     </nav>

@@ -1,5 +1,7 @@
 import { NavLink } from 'react-router-dom'
 
+import { useSesion } from '../sesion.jsx'
+
 /** Marca de la ruta: la silueta de la mosca reducida a lo esencial. */
 function LogoMosca() {
   return (
@@ -18,6 +20,7 @@ function LogoMosca() {
 }
 
 export default function NavVisitante() {
+  const { salir } = useSesion()
   const clase = ({ isActive }) => (isActive ? 'activo' : undefined)
 
   return (
@@ -47,6 +50,11 @@ export default function NavVisitante() {
           <NavLink to="/docentes" className={clase}>
             Docentes
           </NavLink>
+        </li>
+        <li>
+          <button type="button" className="vis-nav-salir" onClick={salir}>
+            Salir
+          </button>
         </li>
       </ul>
     </nav>

@@ -34,6 +34,43 @@ usa rutas con `#`, así que no hace falta configurar reescrituras en el servidor
 > $env:Path = [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User")
 > ```
 
+## Publicación automática
+
+Cada empujón a `main` construye el sitio y lo publica en GitHub Pages:
+
+<https://mardilas-dotcom.github.io/pg-moscas/>
+
+De eso se encarga `.github/workflows/deploy.yml`. No hay que subir `web/dist` al
+repositorio: se construye en GitHub.
+
+Para que funcione, una sola vez: en el repositorio, **Settings → Pages → Build and
+deployment → Source: GitHub Actions**.
+
+El sitio cuelga del nombre del repositorio y no de la raíz del dominio, así que
+`web/vite.config.js` declara `base: '/pg-moscas/'`. Si el repositorio cambia de
+nombre, o se pasa a un dominio propio, hay que cambiar esa línea.
+
+## La puerta
+
+Todo el sitio está detrás de una entrada. La primera pantalla pide usuario y
+contraseña, y sin sesión cualquier dirección devuelve a `/entrar`.
+
+| | |
+| --- | --- |
+| Usuario | `duver` |
+| Contraseña | `mai` |
+
+La sesión se recuerda en el navegador hasta que alguien toque **Salir** en la barra
+superior. El usuario no distingue mayúsculas ni espacios sobrantes; la contraseña sí.
+
+> **Esto es una cortina, no una caja fuerte.** El sitio se publica como archivos
+> estáticos: las credenciales viajan dentro del paquete que descarga el navegador y
+> quien sepa mirar el código las encuentra. Sirve para que la ruta no quede abierta a
+> cualquiera mientras está en revisión. Para protección de verdad haría falta un
+> servidor que compruebe la contraseña del lado de allá.
+>
+> Para cambiarlas: `web/src/sesion.jsx`, arriba del archivo.
+
 ## Qué hay en el sitio
 
 ### Inicio (`/`)
@@ -146,6 +183,7 @@ la duración total del ciclo, las cuatro estaciones y sus sellos.
 
 ```
 Pg/
+├── .github/workflows/  ← publicación automática en GitHub Pages
 ├── README.md           ← este archivo
 ├── CLAUDE.md           ← convenciones para trabajar en el código
 ├── requerimientos.md   ← requisitos originales
@@ -158,7 +196,8 @@ Pg/
         ├── data/           contenido
         ├── components/     piezas reutilizables y animaciones
         ├── views/          los 7 niveles de MSNDatos
-        ├── pages/          Inicio, Mosca, Ruta, Docentes, MSNDatos
+        ├── sesion.jsx      la puerta: quién entra al sitio
+        ├── pages/          Entrar, Inicio, Mosca, Ruta, Docentes, MSNDatos
         ├── utils/          escala de color, texto
         └── styles/
             ├── global.css     base y estilos de MSNDatos
