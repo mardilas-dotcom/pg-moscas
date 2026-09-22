@@ -1,0 +1,1143 @@
+============================================================================
+% Documento maestro
+% Ruta de aprendizaje "Camino mosca soldado negra"
+% Mosca soldado negra (Hermetia illucens) y economía circular
+% Aula viva / ECO-AULA con rutas diferenciadas por perfil de visitante
+%
+% COMO USAR 
+% - Todo lo marcado con \completar{...} aparece en AZUL CURSIVA en el PDF:
+%   es contenido pendiente por investigar/escribir, no información real.
+% - Los comentarios que empiezan con "%" son notas para ti, no se imprimen.
+% - Compila con pdflatex dos veces seguidas (o con latexmk) para que el
+%   índice, la lista de figuras y la lista de tablas queden bien numerados.
+% ============================================================================
+
+\documentclass[12pt,letterpaper]{article}
+
+% ---------- Idioma y codificación ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% NOTA: este sandbox no tiene instalado el paquete de idioma
+% texlive-lang-spanish (spanish.ldf), así que babel[spanish] no compila
+% aquí. Los nombres (Contenido, Lista de figuras, Tabla, etc.) se fijan
+% manualmente más abajo, que da el mismo resultado visual. Si compilas  
+% este archivo en Overleaf o en tu propio TeX Live completo, puedes
+% activar la línea de abajo para obtener ademas la separacion silábica
+% correcta en español:
+% \usepackage[spanish,es-tabla]{babel}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\ Universidad Nacional de Colombia / Sede De La Paz /}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- Figuras, tablas, color, enlaces ----------
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=green]{hyperref}
+
+% ---------- Nombres en español que replican el índice de Mai ----------
+\renewcommand{\contentsname}{Contenido}
+\renewcommand{\listfigurename}{Lista de figuras}
+\renewcommand{\listtablename}{Lista de tablas}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+
+% ---------- Comando para marcar contenido pendiente ----------
+% Uso: \completar{texto explicando que falta}
+\newcommand{\completar}[1]{\textcolor{blue!55!black}{\textit{[#1]}}}
+
+% ---------- Espacio reservado para una imagen que aún no tienes ----------
+% Uso: \imagenpendiente{ancho}{alto}{texto de la figura}{etiqueta única}
+\newcommand{\imagenpendiente}[4]{%
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][#2][c]{#1}{\centering \completar{Insertar imagen}}}
+\caption{#3}
+\label{fig:#4}
+\end{figure}
+}
+
+% ============================================================================
+\begin{document}
+
+% ---------------------------------------------------------------------------
+% PORTADA
+% ---------------------------------------------------------------------------
+\begin{titlepage}
+\centering
+\vspace*{1.5cm}
+{\large \ Universidad Nacional de Colombia \par}
+{\large \ Sede De La Paz \par}
+\vspace{3cm}
+
+{\Huge \bfseries Ruta de aprendizaje\par}
+\vspace{0.5cm}
+{\Large \bfseries ``Camino mosca soldado negra''\par}
+\vspace{0.3cm}
+{\large Mosca soldado negra (\textit{Hermetia illucens}) y economía circular\par}
+\vspace{0.3cm}
+{\normalsize Diseño de un aula viva / ECO-AULA con rutas para públicos escolares, académicos y comunitarios\par}
+
+\vspace{3cm}
+{\large  \ Mairim Aurora Ardila Solano \par}
+\vspace{0.3cm}
+{\normalsize Estudiante\par}
+
+\vspace{1.5cm}
+{\normalsize \   Duverney De Jesús Chaverra Rodriguez \par}
+{\normalsize Docente\par}
+
+\vfill
+{\large \ La Paz, Cesar --- \the\year\par}
+\end{titlepage}
+
+% ---------------------------------------------------------------------------
+% INDICES
+% ---------------------------------------------------------------------------
+\tableofcontents
+\newpage
+\listoffigures
+\newpage
+\listoftables
+\newpage
+
+% ============================================================================
+\section{Introducción}
+% ---------------------------------------------------------------------------
+
+La gestión de los residuos orgánicos constituye uno de los desafíos
+ambientales cotidianos de hogares, instituciones y fincas: buena parte de lo
+que se descarta como ``basura'' es materia orgánica aprovechable que, mal
+dispuesta, genera contaminación, olores y vectores, y cuyo potencial como
+recurso se pierde. Frente a este problema, la mosca soldado negra
+(\textit{Hermetia illucens}) ofrece una respuesta biológica concreta: sus
+larvas transforman residuos orgánicos en biomasa útil ---proteína para
+alimentación animal y frass utilizable como abono--- posicionándose como una
+alternativa de reciclaje de nutrientes y gestión de residuos
+\cite{seyedalmoosavi2022, rismayani2024}.
+
+Este documento presenta el diseño de la ruta pedagógica ``Camino Mosca Soldado
+Negra'', una estrategia de educación ambiental concebida dentro del proyecto
+EcoAulas de Paz de la Universidad Nacional de Colombia, Sede de La Paz
+\completar{citar el documento de la propuesta institucional del proyecto}. La
+ruta convierte el campus ---entendido como aula viva--- en un recorrido guiado
+de cuatro estaciones (eco-aulas), en las que los visitantes aprenden en
+contacto directo con el ciclo biológico de la mosca y con el ciclo de
+aprovechamiento de los residuos, bajo una narrativa integradora: completar su
+propia metamorfosis.
+
+A diferencia de un aula tradicional, la ruta no organiza el aprendizaje por
+contenidos expuestos sino por experiencias situadas: observar especímenes
+reales, representar la metamorfosis, sembrar con frass. Su diseño se
+fundamenta en el aprendizaje experiencial \cite{kolb1984}, el aprendizaje
+situado \cite{lave1991} y la interpretación ambiental \cite{tilden1957}, y
+está dirigido a tres perfiles de visitante ---niños, públicos académicos y
+personas de la comunidad rural--- con modalidades de recorrido, guiones y
+evaluación diferenciados.
+
+El documento se organiza así: el marco teórico fundamenta los conceptos
+pedagógicos y disciplinares; las secciones 3 a 5 presentan la biología, el
+ciclo de vida y la ecología de \textit{H. illucens} con fuentes verificadas;
+la sección 6 define los perfiles de visitante y las modalidades de recorrido;
+la sección 7 desarrolla las estaciones; y la sección 8 presenta el sistema de
+evaluación, retroalimentación y toma de datos.
+
+\completar{Ajustar este borrador con datos del contexto local (situación de
+residuos en la sede/el municipio, con fuente) y con la voz propia.}
+
+\subsection{Objetivos}
+
+\textbf{Objetivo general}
+
+Fomentar la educación ambiental en estudiantes de primaria y bachillerato, desde un
+enfoque de economía y agricultura circular, mediante la ruta pedagógica Camino Mosca
+Soldado Negra, centrada en el aprovechamiento sostenible de residuos orgánicos a
+través de la mosca soldado negra (\textit{Hermetia illucens}).
+
+\textbf{Objetivos específicos}
+
+\begin{itemize}
+	\item Diseñar la estructura curricular y didáctica de la ruta Camino Mosca Soldado Negra y
+		de sus eco-aulas (estaciones) como una propuesta de aprendizaje situado y experiencial otra mirada del y para el aprendizaje, diferenciada para los niveles de primaria y
+		bachillerato.
+	\item Implementar la ruta y sus eco-aulas en el campus, ejecutando las sesiones formativas y
+		prácticas planeadas con los estudiantes.
+	\item Evaluar la ruta a partir de la apropiación de conceptos de educación ambiental y
+		economía circular por los estudiantes y del funcionamiento pedagógico de las eco-aulas
+		(participación, pertinencia de las actividades y percepción de los estudiantes).
+	\item Retroalimentar y ajustar la ruta a partir de los resultados de la evaluación, formulando
+		recomendaciones para su mejora y replicabilidad.
+\end{itemize}
+
+% ============================================================================
+\section{Marco teórico}
+
+\subsection{Aula viva y eco-aula como estrategia pedagógica}
+
+El aula viva es un enfoque pedagógico que concibe el aprendizaje como un proceso que ocurre
+en contacto directo con el entorno, transversalizando las áreas del conocimiento a partir de la
+interacción con el medio ambiente, la producción y los saberes del territorio \cite{delgadillo2020}. Bajo esta mirada, el espacio de aprendizaje deja de ser el aula tradicional y pasa a
+ser el entorno mismo, convertido en escenario formativo.
+
+En el presente proyecto, el aula viva se entiende como el contexto físico e
+intelectual de aprendizaje: el campus universitario como entorno vivo dentro del cual se piensan, diseñan e
+implementan las rutas y las eco-aulas. Esta concepción integra dos sentidos complementarios
+del término: el aula viva como enfoque pedagógico \cite{delgadillo2020} y el Aula Viva
+de Paz (AVP), entendida en el marco institucional del proyecto como el campus articulado
+como un sistema de aprendizaje.
+
+Dentro de ese contexto, la ruta de aprendizaje Camino Mosca Soldado Negra organiza el
+recorrido, y cada estación se concibe como una eco-aula: un espacio del entorno convertido
+en escenario de aprendizaje situado. Conviene precisar que, en el marco institucional del
+proyecto, la EcoAula de Paz (EAP) se define de forma estricta como el espacio físico de cría
+de la mosca soldado negra. En esta propuesta se extiende ese concepto: cada estación de la
+ruta se asume como una eco-aula, más allá del uso original referido únicamente al espacio de
+cría. Esta ampliación se declara de forma explícita para mantener la coherencia conceptual y
+respetar la definición de origen.
+
+\completar{Anclar la referencia del marco institucional del proyecto (documento de la propuesta
+EAP/AVP/RAAC de la profesora) con su cita formal.}
+
+\subsection{Aprendizaje experiencial y aprendizaje por estaciones}
+
+El diseño de la ruta se fundamenta en el aprendizaje experiencial, entendido como el
+proceso mediante el cual se crea conocimiento a través de la transformación de la experiencia
+\cite{kolb1984}. Desde esta perspectiva, el aprendizaje se concibe como un proceso y no como
+un simple resultado en el que los conceptos se derivan de la experiencia y se modifican
+continuamente por ella \cite{kolb1984}. Este proceso se organiza en un ciclo de cuatro fases:
+experiencia concreta, observación reflexiva, conceptualización abstracta y experimentación
+activa. Dicha base justifica que cada estación combine el hacer con momentos de reflexión,
+que corresponden precisamente a la fase de observación reflexiva del ciclo.
+
+La propuesta se apoya, además, en el aprendizaje situado, que entiende el aprendizaje
+como un proceso social que ocurre en contextos reales y no únicamente en la mente del
+individuo \cite{lave1991}. Aprender en el sitio ---en las eco-aulas del campus, en
+contacto con especímenes y procesos reales--- sitúa el conocimiento en su contexto de uso, lo
+que da sentido a la noción de aula viva.
+
+El carácter de recorrido guiado para visitantes se fundamenta en la interpretación
+ambiental, cuyo objetivo principal no es la instrucción sino la provocación: revelar significados y despertar el interés, más que transmitir datos \cite{tilden1957}. Este enfoque orienta
+los guiones de cada estación.
+
+\subsection{Economía circular aplicada al aprovechamiento de residuos orgánicos}
+
+El concepto de economía circular fue introducido en la economía ambiental por
+\cite{pearce1990} como alternativa al modelo lineal de extraer-producir-usar-desechar: un
+sistema que busca mantener el valor de los productos, materiales y recursos dentro de la
+economía durante el mayor tiempo posible, cerrando los ciclos de materia. En esta lógica, el
+residuo deja de ser un desecho y pasa a ser un recurso que se reintegra al proceso productivo.
+
+La mosca soldado negra es un caso ejemplar de esta lógica: sus larvas convierten residuos
+orgánicos de bajo valor en biomasa rica en proteína y grasa, aprovechable en alimentación
+animal, mientras el frass resultante retorna al suelo como abono \cite{seyedalmoosavi2022, rismayani2024}. Conviene, no obstante, mantener la precisión: el beneficio ambiental de la especie se sostiene cuando se cría sobre residuos de
+baja calidad, como especie complementaria que cierra ciclos de nutrientes, no como sustituto
+de la producción convencional \cite{seyedalmoosavi2022}. Esta precisión hace parte del
+contenido que la ruta enseña: la economía circular no es una etiqueta, es un criterio de diseño.
+
+\subsection{Educación ambiental para públicos diversos}
+
+El marco internacional de la educación ambiental respalda explícitamente su apertura a todos
+los públicos: la Declaración de Tbilisi establece que la educación ambiental debe impartirse
+a personas de todas las edades, a todos los niveles y en el marco de la educación formal y no
+formal \cite{unesco1977}. La ruta asume ese mandato en su estructura misma: no
+está dirigida a un grado escolar sino a perfiles de visitante, incluida la educación no formal
+con comunidad rural.
+
+Ahora bien, un mismo mensaje no llega igual a todos los públicos: la profundidad conceptual, el lenguaje y el tipo de actividad deben ajustarse a la edad, la experiencia y el
+propósito de quien aprende ---fundamento que desarrollan la pedagogía experiencial para los
+niños \cite{kolb1984} y la andragogía para los adultos \cite{knowles1980}.
+
+\subsection{Pedagogía y andragogía: aprender según el perfil del visitante}
+
+La ruta está abierta a públicos diversos, y enseñar a un niño no es lo mismo que enseñar a un
+adulto. La andragogía ---el arte y la ciencia de ayudar a los adultos a aprender--- sostiene
+que el aprendiz adulto se caracteriza por su autoconcepto autónomo, por el papel central
+de su experiencia acumulada, por una disposición a aprender ligada a sus roles sociales, por
+una orientación práctica centrada en problemas ---no en contenidos--- y por una motivación
+predominantemente interna \cite{knowles1980, knowles1984}. De allí que el visitante adulto
+de contexto rural no recorra la ruta para recibir clase, sino para responder una pregunta
+propia: ¿esto me sirve en mi finca? El diseño del perfil Productores parte de esa premisa:
+la experiencia del visitante es punto de partida y no obstáculo, y el cierre de su recorrido es
+un plan de aplicación, no un examen.
+
+Complementariamente, la tradición latinoamericana de la educación popular aporta el
+principio del diálogo de saberes: la relación educativa como encuentro horizontal entre
+saberes académicos y saberes populares o campesinos, no como transferencia unidireccional
+\cite{freire1970}. En la ruta, esto se traduce en que la persona facilitadora del perfil Productores
+pregunta y escucha tanto como expone: el manejo tradicional de los residuos, los abonos y
+la cría de animales que los visitantes ya practican es material de trabajo de la estación, no
+anécdota.
+
+% ============================================================================
+\section{Biología de la mosca soldado negra \textit{Hermetia illucens}}
+
+\subsection{Clasificación taxonómica}
+
+La mosca soldado negra (\textit{Hermetia illucens}), conocida por sus siglas en inglés como BSF
+(black soldier fly), es un insecto del orden Diptera descrito por Linneo en 1758. Se caracteriza
+por un cuerpo alargado y de color negro con un segmento basal del abdomen translúcido
+que le da un aspecto similar al de una avispa \cite{rismayani2024}. Es originaria de las
+regiones tropicales y subtropicales de América, pero hoy su distribución es prácticamente
+cosmopolita; los estudios genéticos indican que la mayoría de las poblaciones domesticadas
+del resto del mundo proceden del continente americano \cite{sharanabasappa2019, stahls2020}.
+
+La clasificación taxonómica se resume así:
+
+\begin{itemize}
+	\item \textbf{Reino:} Animalia
+	\item \textbf{Filo:} Arthropoda
+	\item \textbf{Clase:} Insecta
+	\item \textbf{Orden:} Diptera
+	\item \textbf{Suborden:} Brachycera
+	\item \textbf{Familia:} Stratiomyidae
+	\item \textbf{Subfamilia:} Hermetiinae
+	\item \textbf{Género:} Hermetia
+	\item \textbf{Especie:} \textit{Hermetia illucens} (Linnaeus, 1758)
+\end{itemize}
+
+\subsection{Morfología externa}
+
+En estado adulto, la mosca soldado negra mide alrededor de 15 a 17 mm de longitud en
+promedio, los machos cerca de 15,8 mm y las hembras 16,8 mm, y presenta un aspecto
+similar al de una avispa. Posee dos alas y antenas alargadas; los adultos recién emergidos
+son de color pardo, con manchas amarillentas en las alas anteriores \cite{sharanabasappa2019}. Su cuerpo alargado y oscuro, con un segmento basal del abdomen translúcido, refuerza
+esa semejanza con las avispas \cite{rismayani2024}.
+
+\imagenpendiente{10cm}{6cm}{Morfología externa de \textit{Hermetia illucens}}{morfologia-msn}
+
+\subsection{Fisiología}
+
+\subsubsection{Alimentación}
+
+El estadio larval concentra toda la actividad alimenticia y es, además, una fase muy voraz:
+las larvas ---llamadas comúnmente maggots--- consumen una amplia variedad de materia
+orgánica en descomposición, desde restos de comida y residuos de frutas y verduras hasta
+subproductos agrícolas, y cumplen por ello un papel central como descomponedoras
+\cite{rismayani2024, sharanabasappa2019}. Su capacidad de transformar residuos de
+baja calidad en biomasa aprovechable es notable, lo que las posiciona como una alternativa
+de reciclaje de nutrientes y gestión de residuos \cite{seyedalmoosavi2022}. El adulto, en
+cambio, prácticamente no se alimenta y vive de las reservas acumuladas durante la fase larval.
+
+% ============================================================================
+\section{Ciclo de vida de la mosca soldado negra \textit{Hermetia illucens}}
+
+\subsection{Metamorfosis completa}
+
+La mosca soldado negra presenta metamorfosis completa y su ciclo de vida consta de cinco
+etapas: huevo, larva, prepupa, pupa y adulto. La duración total del ciclo es muy variable y
+depende sobre todo de la temperatura y de la calidad del sustrato alimenticio: bajo condiciones de laboratorio se han reportado ciclos de pocas semanas, que pueden prolongarse hasta
+varios meses cuando las condiciones no son óptimas \cite{sharanabasappa2019}. Por esta razón, las cifras de cada etapa que se presentan a continuación deben entenderse como rangos y no como valores fijos.
+
+\subsubsection{Huevo}
+
+La hembra deposita sus huevos en una sola puesta del orden de varios cientos en zonas
+cercanas a la materia orgánica en descomposición. Los huevos son ovalados y alargados, de
+aproximadamente 1 mm de longitud y color blanco cremoso, que se oscurece con el tiempo, y
+eclosionan en un lapso cercano a los cuatro a seis días.
+
+\subsubsection{Larva}
+
+Las larvas son de color blanquecino, con una cabeza pequeña y oscura que contiene las
+piezas bucales, y se oscurecen al aproximarse a los últimos estadios. Pasan por seis estadios
+larvales sucesivos; durante mucho tiempo la literatura reportó por error solo cinco, debido a
+la confusión entre el sexto estadio y la prepupa \cite{barros2019}. Su periodo de desarrollo
+varía ampliamente según el alimento y la temperatura ---del orden de dos a cuatro semanas---
+y es la fase en la que devoran la materia orgánica de forma más activa \cite{sharanabasappa2019, rismayani2024}.
+
+\subsubsection{Pupa}
+
+Al finalizar su desarrollo, la larva del último estadio (prepupa) deja de alimentarse, oscurece
+su cuerpo y se dispersa desde la zona de alimentación hacia áreas secas y resguardadas para
+iniciar la pupación; allí el exoesqueleto se endurece y la pupa se desarrolla en su interior. El
+periodo pupal también es variable (aproximadamente de dos semanas en adelante según las
+condiciones) \cite{sharanabasappa2019}.
+
+\subsubsection{Adulto}
+
+El adulto emerge de la pupa y, un par de días después, puede iniciar el apareamiento: el
+macho intercepta en el aire a una hembra en vuelo y ambos descienden en cópula. Es una fase de vida corta ---del orden de dos semanas en condiciones óptimas--- dedicada casi por completo a la reproducción. El adulto no necesita alimentarse,
+pues subsiste de las reservas acumuladas en la fase larval; no obstante, estudios de cría han demostrado que ofrecerle
+agua y sustancias azucaradas prolonga su longevidad y aumenta la producción de huevos, lo
+que es útil para la reproducción en cautiverio \cite{bertinetti2019, hoc2019}.
+
+{\centering
+	\includegraphics[width=0.8\textwidth]{ciclo_devida_MSN.png} \captionof{figure}{Ciclo de vida de \textit{Hermetia illucens}}
+\par}
+
+
+
+% ============================================================================
+\section{Ecología}
+
+\subsection{Rol ecológico y ambiental}
+
+La mosca soldado negra cumple un rol ecológico relevante como descomponedora: sus larvas son saprófagas y fotófobas, viven y se alimentan de materia orgánica (animal o vegetal) en
+descomposición, y actúan como agentes de reciclaje de nutrientes en el medio \cite{sharanabasappa2019, del2021}. La especie se distribuye ampliamente en regiones tropicales y templadas \cite{sharanabasappa2019}. Por su abundancia en ciertos lugares puede ser percibida como plaga, aunque su función descomponedora
+es ambientalmente valiosa.
+
+Un rasgo clave para entender su ecología es que el adulto no se alimenta: vive de las
+reservas acumuladas durante la fase larval y se dedica casi exclusivamente a la reproducción,
+lo que además reduce el riesgo de transmisión de enfermedades \cite{sharanabasappa2019}. Por esta razón, la mosca soldado negra no cumple un rol polinizador relevante, a diferencia de otros dípteros.
+
+\completar{Ampliar el rol ecológico (relaciones tróficas, interacciones con otras especies) con fuentes
+ecológicas especializadas.}
+
+\subsection{Importancia en la economía circular y el aprovechamiento de residuos}
+
+Las larvas son el eje del aprovechamiento de la mosca soldado negra en la economía circular:
+convierten residuos orgánicos de baja calidad y subproductos agrícolas que otros animales
+no pueden aprovechar en una biomasa rica en proteína (entre 41\% y 54\% de la materia seca) y en grasa (entre 11,8\% y 41,7\% de la materia seca), útil como alimento animal
+\cite{seyedalmoosavi2022}. Su calidad proteica es comparable a la de la soya, con mayor
+contenido de metionina y tirosina, y se ha empleado como reemplazo parcial de la harina de
+soya y de pescado en dietas de cerdos, aves y peces; de hecho, la Comisión Europea autorizó
+el uso de proteína procesada de insectos para acuicultura, cerdos y aves \cite{seyedalmoosavi2022}.
+
+Junto con las larvas, el subproducto de su cría ---el frass o kasgot, formado por
+los restos de alimento y las heces de las larvas--- se aprovecha como abono orgánico. El frass
+es rico en nutrientes esenciales como nitrógeno, fósforo y potasio ---los mismos que aportan
+los fertilizantes comerciales--- y contiene microorganismos benéficos para el suelo; es de
+fácil absorción, estimula el crecimiento de las raíces, mejora la estructura y la retención de
+agua del suelo y no genera enfermedades en las plantas \cite{rismayani2024}. Su uso como
+biofertilizante se ha probado con resultados positivos en cultivos como el repollo
+(\textit{Brassica oleracea}), el ají (\textit{Capsicum annuum}) y el amaranto
+(\textit{Amaranthus cruentus}), mejorando la altura, el número de hojas y el desarrollo
+radicular de las plantas \cite{rismayani2024}.
+
+\subsubsection*{Precisión sobre el beneficio ambiental}
+
+La ventaja de huella ecológica de la mosca soldado negra frente a la ganadería convencional
+solo se sostiene cuando las larvas se crían sobre residuos orgánicos de baja calidad y su proteína se aprovecha de forma eficiente. Por ello, más que competir con la producción animal convencional, la mosca soldado negra actúa como una especie complementaria que ayuda a cerrar los ciclos de nutrientes en los
+sistemas agroecológicos \cite{seyedalmoosavi2022}. Esta precisión evita sobredimensionar sus beneficios y aporta rigor al discurso de sostenibilidad.
+
+\subsection{Amenazas actuales}
+
+Aunque es una especie ecológicamente robusta, se han documentado algunas presiones sobre
+\textit{H. illucens}:
+
+\subsubsection{Cambio climático}
+
+Los modelos de distribución de especies proyectan que el calentamiento global podría modificar de forma importante los hábitats adecuados para la mosca soldado negra: algunos
+hábitats óptimos actuales en latitudes bajas se volverían menos favorables, mientras la especie
+podría desplazarse hacia latitudes y altitudes mayores. La temperatura media del
+trimestre más seco y la precipitación del trimestre más frío son las variables climáticas más
+influyentes en su distribución \cite{pazmino2023}.
+
+\subsubsection{Exposición a insecticidas}
+
+Las larvas son sensibles a ciertos insecticidas presentes en los sustratos de cría. Se ha demostrado que compuestos como la cipermetrina y el spinosad afectan negativamente el crecimiento y la supervivencia larval, y que algunos residuos pueden bioacumularse en el tejido
+de las larvas, lo que representa un riesgo para la seguridad de los animales que las consumen
+\cite{meijer2021}.
+
+% ============================================================================
+\section{Perfiles de visitante y modalidades de recorrido}
+
+La ruta puede ser visitada por públicos distintos de los grupos escolares programados: cursos
+universitarios, docentes, familias y personas de la comunidad rural del departamento. Por
+ello, el diseño no distingue por grado escolar sino por perfil de visitante, y define tres
+modalidades de recorrido sobre un mismo núcleo de estaciones.
+
+\subsection{Los tres perfiles}
+
+\begin{table}[H]
+\centering
+\caption{Perfiles de visitante de la ruta}
+\label{tab:perfiles}
+\begin{tabular}{p{2.5cm}p{2.5cm}p{2.8cm}p{2.8cm}p{2.5cm}}
+\toprule
+\textbf{Perfil} & \textbf{A --- Exploradores} & \textbf{B --- Investigadores} & \textbf{C --- Productores} \\
+\midrule
+\textbf{Quiénes} & Niños y niñas ($\approx 6$--11 años) & Adolescentes y adultos en contexto académico (colegio, universidad, docentes) & Personas de fincas y comunidad rural; sin requisito de escolaridad \\
+\textbf{Enfoque} & Lúdico-narrativo & Científico-analítico & Práctico-productivo \\
+\textbf{Fundamento} & Aprendizaje experiencial (Kolb, 1984); draw-and-write & Aprendizaje situado (Lave y Wenger, 1991); prácticas científicas auténticas & Andragogía (Knowles, 1980); diálogo de saberes (Freire, 1970) \\
+\textbf{Pregunta guía} & ¿Qué descubrí? & ¿Cómo lo sabemos? & ¿Cómo lo aplico en mi finca? \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Lista de verificación para asignar la modalidad}
+
+La asignación de la modalidad se decide antes del recorrido con la siguiente secuencia de
+verificación:
+
+\begin{enumerate}
+	\item \textbf{Edad predominante del grupo.} ¿La mayoría es menor de $\approx$12 años? $\rightarrow$ Perfil A.
+		En caso contrario, continuar.
+	\item \textbf{Propósito de la visita.} ¿El interés principal es académico (curso, asignatura, formación docente)? $\rightarrow$ Perfil B. ¿El interés es aplicado (producción, manejo de residuos,
+		cría, abonos)? $\rightarrow$ Perfil C.
+	\item \textbf{Grupos mixtos.} Si el grupo combina perfiles (p.\ ej.\ familias), se aplica el perfil predominante y la persona facilitadora toma elementos de los otros guiones según convenga;
+		si el grupo es grande y claramente dividido, se recomienda dividirlo en dos recorridos.
+	\item \textbf{Requisitos logísticos comunes.} Tamaño recomendado de 5-15
+ personas por recorrido; menores acompañados por docente o acudiente; tiempo disponible mínimo de 2
+		horas (2,5 con módulos); condiciones para desplazamiento por el campus.
+	\item \textbf{Activación de módulos especialees.} Según el perfil y el tiempo disponible (véase la
+		siguiente subsección).
+\end{enumerate}
+
+\subsection{Núcleo común y módulos especiales}
+
+Las cuatro estaciones (E1--E4) constituyen el núcleo común: todos los perfiles las recorren,
+porque sobre ellas descansa la narrativa integradora de la metamorfosis y sus cuatro sellos.
+Cada estación cuenta con guiones diferenciados por perfil, y en la estación 2 el perfil C
+sustituye el teatro de sombras por la variante ``el ciclo en vivo'' (observación en secuencia de
+especímenes reales de cada etapa), que logra el mismo objetivo con un medio acorde a la
+dignidad del aprendiz adulto.
+
+\begin{table}[H]
+\centering
+\caption{Módulos especiales de profundización}
+\label{tab:modulos}
+\begin{tabular}{p{2.5cm}p{2cm}p{2.5cm}p{4cm}}
+\toprule
+\textbf{Módulo} & \textbf{Se activa tras} & \textbf{Perfiles} & \textbf{Contenido central} \\
+\midrule
+M1. La cría paso a paso & Estación 3 & C (opcional B) & Montaje de un criadero casero: materiales, condiciones, protocolo, costos aproximados \\
+M2. Del criadero a la finca & Estación 4 & C & Larva como alimento para gallinas y peces; dosificación del frass; plan de aplicación individual \\
+M3. El laboratorio & Estación 3 & B (avanzado) & Registro experimental, tasas de bioconversión, diseño de un ensayo sencillo \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Quien completa uno o más módulos recibe el sello de Especialista (quinto sello), que
+premia la profundización sin alterar la metamorfosis de cuatro etapas del pasaporte.
+
+\subsubsection{Módulo M1 --- La cría paso a paso}
+
+Se realiza en la EcoAula, inmediatamente después de la estación 3 (30--40 minutos).
+
+\textbf{Objetivo:} Identificar los insumos mínimos de una unidad de cría casera (recipiente(es) de
+alimentación, rampa de cosecha, zona seca de pupación y zona de adultos y postura), las
+condiciones ambientales necesarias, los materiales artesanales o comunes de finca con que puede armarse.
+
+\textbf{Desarrollo:} Recorrido técnico por los componentes del criadero real, armado demostrativo de
+una unidad básica con materiales de finca (caneca, tabla-rampa, recipiente seco, malla) y socialización de costos aproximados. Un principio de honestidad técnica rige el módulo: los datos finos de
+manejo (dietas, densidades, tiempos exactos) son objeto de estandarización por el proyecto,
+y la persona facilitadora usa únicamente el protocolo oficial, sin improvisar cifras.
+
+\textbf{Evaluación:} Evidencia oral o práctica: nombrar los componentes y el material con que
+armaría cada uno; sello de Especialista.
+
+\subsubsection{Módulo M2 --- Del criadero a la finca}
+
+Se realiza tras la estación 4, con el perfil C (25--35 minutos).
+
+\textbf{Objetivo:} Proyectar la aplicación de la mosca soldado negra en el sistema productivo propio, reconociendo los dos
+productos de la cría (larva como alimento para gallinas y peces; frass como abono) y sus
+usos básicos.
+
+\textbf{Desarrollo:} Usos de la larva y del frass con muestras reales, y construcción del
+plan de aplicación individual (qué residuo usaría, para qué animal o cultivo, qué necesita
+conseguir primero), que la persona facilitadora valida repitiéndolo en voz alta con las palabras
+del participante.
+
+\textbf{Evaluación:} El plan de aplicación formulado (que constituye además el
+indicador de transferencia del perfil C) y el relato del cambio más significativo; sello de Especialista.
+
+\subsubsection{Módulo M3 --- El laboratorio}
+
+Se realiza tras la estación 3, con el perfil B avanzado (30--40 minutos).
+
+\textbf{Objetivo:} Transformar una observación del criadero en una pregunta investigable y diseñar, en papel, un
+ensayo sencillo con variable, control y forma de registro.
+
+\textbf{Desarrollo:} Lluvia de preguntas investigables a partir de los registros de la estación 3; diseño por parejas en ficha estructurada
+(pregunta, hipótesis, variable que cambio, qué mantengo igual, qué mido y cómo); intercambio de fichas entre parejas para buscar el punto débil del diseño ajeno (retroalimentación entre
+pares).
+
+\textbf{Evaluación:} La ficha de diseño completa, clasificable según la calidad de la pregunta
+(investigable bien formulada / parcial / no investigable); sello de Especialista. Las fichas
+viables pueden convertirse en ensayos reales de la EcoAula en visitas posteriores, sembrando
+un semillero de investigación escolar.
+
+\subsection{Evaluación diferenciada por perfil}
+
+El sistema de evaluación (sección siguiente) es común en su lógica ---sello por evidencia,
+retroalimentación inmediata, cierre integrador--- pero sus instrumentos se adaptan al perfil:
+
+\begin{itemize}
+	\item \textbf{Perfil A (Exploradores):} Mini-retos de dibujo rotulado (técnica draw-and-write),
+		secuencias con stickers, mapa de significado dibujado y rutina ``Antes pensaba\ldots Ahora
+		pienso\ldots'' oral.
+	\item \textbf{Perfil B (Investigadores):} Registros de campo, diagramas del ciclo, mapa de significado escrito (Personal Meaning Mapping), aplicado antes y después del recorrido, y rutinas de pensamiento visible.
+	\item \textbf{Perfil C (Productores):} Sin instrumentos escritos obligatorios (no se asume lectoescritura). Tres piezas: (a) conversatorio evaluativo por estación (las preguntas guía del
+		guion); (b) plan de aplicación verbal o gráfico al cierre, coherente con la orientación práctica del aprendiz adulto; y (c) la técnica del cambio más significativo: al cierre, cada
+		participante relata cuál fue el cambio más importante que le dejó el recorrido y por qué.
+\end{itemize}
+
+% ============================================================================
+\section{Estaciones de la ruta Camino mosca soldado negra}
+
+\subsection{El hilo integrador: Completa tu metamorfosis}
+
+La ruta se recorre bajo una narrativa integradora: cada estudiante realiza su propia metamorfosis a lo largo del recorrido. Cada estación corresponde a una etapa del ciclo de vida
+de la mosca soldado negra y otorga un sello del pasaporte con esa etapa, de modo que,
+al completar las cuatro estaciones, el pasaporte reconstruye el ciclo de vida completo: el
+instrumento de evaluación es, en sí mismo, el contenido que se desea aprender.
+
+\begin{table}[H]
+\centering
+\caption{Correspondencia entre estaciones, sellos y narrativa integradora}
+\label{tab:narrativa}
+\begin{tabular}{p{2.5cm}p{2cm}p{4.5cm}p{4.5cm}}
+\toprule
+\textbf{Estación} & \textbf{Sello} & \textbf{Metáfora del estudiante} & \textbf{Objetivo de aprendizaje}\\
+\midrule
+1. Socialización & Huevo & Nazco a la ruta: descubro qué es la MSN & Conocer la dinámica de la
+visita, se presenten entre sí y descubran de forma lúdica qué es la mosca soldado negra y por
+qué es importante. \\
+2. Metamorfosis & Larva & Devoro conocimiento como la larva devora residuos & Comprender el concepto de metamorfosis holometábola
+(cambio completo) a través de una experiencia artística y corporal.\\
+3. Cría & Pupa & Me transformo: observo la transformación real & Observar y describir las etapas de desarrollo de la mosca soldado negra. \\
+4. Economía circular & Adulto & Emerjo: cierro el ciclo y siembro el futuro & Valorar el papel de la mosca soldado negra en la economía circular y su impacto ambiental. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+{\centering
+	\includegraphics[width=0.8\textwidth]{mapa ruta.png} \captionof{figure}{Mapa de la ruta Camino mosca soldado negra}}
+\par}
+
+
+\subsection{Primera estación --- El despegue (Socialización)}
+
+\subsubsection{Socialización de la ruta Camino mosca soldado negra}
+
+\textbf{Sello:} Huevo.
+
+\textbf{Tiempo estimado:} 25--30 minutos.
+
+\textbf{Ubicación:} Kiosko Sierra Nevada
+
+\textbf{Objetivo general de la estación:} Conocer la dinámica de la
+visita, se presenten entre sí y descubran de forma lúdica qué es la mosca soldado negra y por
+qué es importante.
+
+\textbf{Objetivos de aprendizaje por perfil:}
+
+\begin{itemize}
+	\item \textbf{Perfil A (Exploradores):} Reconocer que la mosca soldado negra es un insecto diferente de la mosca común y que trabaja transformando residuos.
+	\item \textbf{Perfil B (Investigadores):} Identificar a la mosca soldado negra como especie descomponedora con potencial en el manejo de residuos orgánicos, y distinguirla de los dípteros vectores de enfermedades.
+	\item \textbf{Perfil C (Productores):} Identificar qué es la mosca
+		soldado negra, en qué se diferencia de la mosca común de la finca y qué usos productivos
+		tiene (abono y alimento animal).
+\end{itemize}
+
+\textbf{Justificación didáctica:} Una experiencia de aprendizaje guiada debe comenzar despertando el interés, no transmitiendo datos: el objetivo de la interpretación no es la instrucción,
+sino la provocación \cite{tilden1957}. Esta estación cumple esa función provocadora, establece
+el contrato de la experiencia y activa los saberes previos.
+
+\textbf{Materiales y recursos:} Pasaportes (uno por estudiante), sellos, tarjetas semáforo
+(verde/rojo), tarjetas de mito o verdad, imagen comparativa de la MSN y la mosca común,
+mapa ilustrado de la ruta.
+
+\textbf{Desarrollo de la actividad:}
+
+\begin{enumerate}
+	\item (5 min) Bienvenida y presentación relámpago: nombre + un insecto que le guste o le
+		dé impresión.
+	\item (5 min) Entrega del pasaporte y explicación de la regla del sello: el sello se gana
+		completando el mini-reto, no por asistencia.
+	\item (10 min) Perfiles A y B: juego ¿Mito o verdad? con tarjetas semáforo (evaluación
+		diagnóstica encubierta). Perfil C: conversatorio de saberes ---qué moscas conocen
+		en la finca, cuáles molestan y cuáles no, qué hacen hoy con los residuos de cocina y
+		cosecha, registrado en papelógrafo; ese inventario se retoma en la estación 4.
+	\item (5 min) Presentación del mapa de la ruta y la narrativa de la metamorfosis; primer
+		sello: el huevo.
+	\item (5 min) Mini-reto del pasaporte, sello y registro de Mi pregunta.
+\end{enumerate}
+
+\textbf{Evaluación del proceso:} Lista de cotejo de la persona facilitadora (participa en el
+juego; distingue al menos una característica de la MSN frente a la mosca común; completa
+el mini-reto).
+
+\begin{table}[H]
+\centering
+\caption{Rúbrica de evaluación --- Estación 1}
+\label{tab:rubrica-e1}
+\begin{tabular}{p{3.5cm}p{3.3cm}p{3.3cm}p{3.3cm}}
+\toprule
+\textbf{Criterio} & \textbf{Nivel inicial} & \textbf{Nivel en proceso} & \textbf{Nivel logrado} \\
+\midrule
+Distinción de la MSN & No identifica diferencias & Identifica una característica & Identifica dos o más características \\
+Comprensión del rol & No comprende el rol descompositor & Comprende parcialmente & Explica claramente el rol \\
+Participación & No participa & Participa con apoyo & Participa activamente \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Retroalimentación:} Inmediata y específica al sellar (una fortaleza y un aspecto por
+profundizar); corrección colectiva de los mitos con mayor votación errada, sin señalar personas.
+
+\textbf{Reflexión:} ¿Qué creían de las moscas hace veinte minutos que ya no creen?
+
+\subsection{Segunda estación --- La gran transformación}
+
+\subsubsection{Metamorfosis (teatro de sombras)}
+
+\textbf{Sello:} Larva.
+
+\textbf{Tiempo estimado:} 30--35 minutos.
+
+\textbf{Ubicación:} \completar{[espacio semioscuro o adaptable del campus]}
+
+\textbf{Objetivo general de la estación:} Comprender el concepto de metamorfosis holometábola
+(cambio completo) a través de una experiencia artística y corporal.
+
+\textbf{Objetivos de aprendizaje por perfil:}
+
+\begin{itemize}
+	\item \textbf{Perfil A (Exploradores):} Nombrar y ordenar las cinco
+		etapas del ciclo de vida (huevo, larva, prepupa, pupa, adulto) a partir de la vivencia corporal.
+	\item \textbf{Perfil B (Investigadores):} Explicar qué es la metamorfosis holometábola y qué ocurre en la etapa de pupa, usando el vocabulario técnico correcto.
+	\item \textbf{Perfil C (Productores):} Reconocer las etapas del ciclo
+		en especímenes reales y relacionar cada etapa con su papel en la cría.
+\end{itemize}
+
+\textbf{Variante para el perfil C --- El ciclo en vivo:} En lugar del teatro de sombras,
+la estación dispone en secuencia especímenes reales de cada etapa (huevos, larvas jóvenes
+y maduras, prepupas, pupas y adultos) y el grupo recorre la secuencia conversando: ¿cuál
+etapa es la que trabaja?, ¿cuál se usaría para alimentar gallinas?, ¿cuál hay que cuidar
+para que la cría no se acabe? El objetivo de comprensión es el mismo; el medio respeta la
+experiencia y la dignidad del aprendiz adulto.
+
+\textbf{Justificación didáctica:} El aprendizaje experiencial sostiene que el conocimiento se crea
+transformando la experiencia. El teatro de sombras y la expresión corporal convierten un contenido abstracto en experiencia
+vivida con el cuerpo ---especialmente potente en los exploradores---, mientras que
+operar el teatro y narrar el ciclo exige, en el perfil B, organizar el conocimiento para comunicarlo.
+
+\textbf{Materiales y recursos:} Tela blanca tensada, lámpara o linterna potente, siluetas de
+las cinco etapas en palitos, tarjetas o stickers de secuencia para el mini-reto del perfil A,
+muestrario de especímenes en secuencia para la variante del perfil C, pasaportes.
+
+\textbf{Desarrollo de la actividad:}
+
+\begin{enumerate}
+	\item (5 min) Pregunta ancla y retoma de Mi pregunta de la estación anterior.
+	\item (10 min) Función de teatro de sombras: narración del ciclo con las siluetas de las cinco
+		etapas.
+	\item (10 min) Perfil A: metamorfosis corporal grupal (el grupo hace el ciclo con el cuerpo,
+		dos rondas, la segunda nombrando cada etapa). Perfil B: por grupos, preparan y presentan su propia función de sombras usando correctamente los términos holometábola,
+		prepupa y emerger. Perfil C: recorrido conversado por el ciclo en vivo.
+	\item (5--8 min) Mini-reto del pasaporte, sello y Mi pregunta.
+\end{enumerate}
+
+\textbf{Evaluación del proceso:} Lista de cotejo (participa en la actividad corporal o función
+grupal; nombra las etapas en orden ---perfil A---, usa el vocabulario técnico correctamente
+---perfil B--- o identifica etapa de cosecha y de reproducción ---perfil C---; completa la evidencia).
+
+\begin{table}[H]
+\centering
+\caption{Rúbrica de evaluación --- Estación 2}
+\label{tab:rubrica-e2}
+\begin{tabular}{p{3.5cm}p{3.3cm}p{3.3cm}p{3.3cm}}
+\toprule
+\textbf{Criterio} & \textbf{Nivel inicial} & \textbf{Nivel en proceso} & \textbf{Nivel logrado} \\
+\midrule
+Secuencia de etapas & Confunde el orden & Ordena con algunas dudas & Ordena correctamente todas las etapas \\
+Vocabulario técnico & No usa términos & Usa algunos términos & Usa correctamente metamorfosis, prepupa, adulto \\
+Participación corporal & Participa mínimamente & Participa con cierta reserva & Participa activamente \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Retroalimentación:} En la puesta en común se destaca un logro de cada grupo o ronda
+y se corrigen colectivamente los errores de secuencia más comunes.
+
+\textbf{Reflexión:} ¿Qué otras cosas en la naturaleza o en ustedes se transforman por
+completo aunque por fuera parezca que no pasa nada?
+
+\subsection{Tercera estación --- El criadero}
+
+\subsubsection{Cría de la mosca soldado}
+
+\textbf{Sello:} Pupa.
+
+\textbf{Tiempo estimado:} 30--35 minutos.
+
+\textbf{Ubicación:} La EcoAula de cría de la mosca soldado negra \completar{[ubicación exacta]}. Esta
+estación corresponde a la EcoAula de Paz en su sentido estricto.
+
+\textbf{Objetivo general de la estación:} Identificar y describir con sus propias palabras las
+etapas del ciclo de vida de \textit{Hermetia illucens}, usando observación directa de especímenes
+reales.
+
+\textbf{Objetivos de aprendizaje por perfil:}
+
+\begin{itemize}
+	\item \textbf{Perfil A (Exploradores):} Observar larvas reales con lupa
+		y describir con sus palabras cómo son y qué hacen.
+	\item \textbf{Perfil B (Investigadores):} Registrar observaciones sistemáticas (tamaño, color, comportamiento) y relacionarlas con las condiciones de cría.
+	\item \textbf{Perfil C (Productores):} Reconocer las condiciones que
+		necesita la cría (alimento, sombra, humedad, recipientes) y compararlas con los recursos
+		disponibles en su propia finca.
+\end{itemize}
+
+\textbf{Justificación didáctica:} Es la estación de aprendizaje situado por excelencia: el conocimiento
+se construye participando en el contexto real donde ocurre ---no una lámina del ciclo, sino el criadero funcionando. La observación directa constituye la experiencia concreta del ciclo de Kolb, y el registro sistemático en el perfil B introduce
+prácticas auténticas de la actividad científica.
+
+\textbf{Protocolo de higiene y manejo (obligatorio):} Lavado o desinfección de manos antes
+y después de la estación; manipulación de larvas con guantes o bandeja, bajo supervisión;
+ninguna persona con heridas abiertas manipula sustrato; los especímenes regresan siempre al
+criadero.
+
+\textbf{Materiales y recursos:} Criadero de la EcoAula con larvas en distintas etapas, lupas
+(una por pareja), guantes y gel antibacterial, bandejas blancas, reglas y fichas de registro
+(perfil B), pasaportes.
+
+\textbf{Desarrollo de la actividad:}
+
+\begin{enumerate}
+	\item (5 min) Pregunta ancla, retoma de Mi pregunta y presentación de la EcoAula.
+	\item (3 min) Protocolo de higiene.
+	\item (12--15 min) Observación guiada en parejas. Perfil A (Detectives de larvas): consignas de observación abiertas que llevan a descubrir, entre otros, la fotofobia. Perfil B: ficha con tabla de tamaño estimado, color, segmentos visibles, comportamiento ante la luz y etapa probable. Perfil C: observación acompañada de conversación técnica.
+	\item (5 min) Visita al criadero completo y conexión con los residuos que lo alimentan.
+	\item (5--7 min) Mini-reto del pasaporte, sello y Mi pregunta.
+\end{enumerate}
+
+\textbf{Evaluación del proceso:} Lista de cotejo (sigue el protocolo de higiene; observa activamente y aporta descripciones propias; completa el mini-reto).
+
+\begin{table}[H]
+\centering
+\caption{Rúbrica de evaluación --- Estación 3}
+\label{tab:rubrica-e3}
+\begin{tabular}{p{3.5cm}p{3.3cm}p{3.3cm}p{3.3cm}}
+\toprule
+\textbf{Criterio} & \textbf{Nivel inicial} & \textbf{Nivel en proceso} & \textbf{Nivel logrado} \\
+\midrule
+Observación directa & No realiza observación detallada & Observa con cierta superficialidad & Realiza observación detallada y precisa \\
+Seguimiento del protocolo & No sigue el protocolo & Sigue parcialmente & Sigue completamente \\
+Registro de datos & No registra o registra inadecuadamente & Registra con errores menores & Registra correctamente \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Retroalimentación:} Puesta en común de descubrimientos, validando los hallazgos con
+el término técnico. En el perfil B, comparación de registros entre parejas como retroalimentación entre pares.
+
+\textbf{Reflexión:} Antes de tocar una larva, ¿qué sentían? ¿Y ahora? ¿Qué otras cosas nos
+dan impresión solo porque no las conocemos?
+
+\subsection{Cuarta estación --- El ciclo se cierra}
+
+\subsubsection{Economía circular}
+
+\textbf{Sello:} Adulto.
+
+\textbf{Tiempo estimado:} 35--40 minutos.
+
+\textbf{Ubicación:} \completar{[huerta o zona de siembra del campus]}
+
+\textbf{Objetivo general de la estación:} Comprender el concepto de economía circular aplicado a la mosca soldado negra y experimentar directamente el uso del frass (abono de larvas)
+en la siembra de plantas comestibles.
+
+\textbf{Objetivos de aprendizaje por perfil:}
+
+\begin{itemize}
+	\item \textbf{Perfil A (Exploradores):} Explicar con sus palabras que
+		la basura orgánica no es basura: se convierte en abono y el abono en comida; y sembrar
+		una semilla usando frass.
+	\item \textbf{Perfil B (Investigadores):} Construir el diagrama del ciclo
+		(residuo, larva, frass/proteína, planta/animal, residuo\ldots) e identificar qué lo hace circular
+		frente al modelo lineal (producir--usar--botar).
+	\item \textbf{Perfil C (Productores):} Valorar el frass como abono
+		(qué aporta y cómo se usa) y ubicar el ciclo completo dentro del sistema productivo de su
+		propia finca.
+\end{itemize}
+
+\textbf{Justificación didáctica:} Esta estación materializa el eje conceptual del proyecto: la
+economía circular como alternativa al modelo lineal, manteniendo el valor de los recursos
+dentro del sistema \cite{pearce1990}. La siembra con frass corresponde a la fase de
+experimentación activa del ciclo de Kolb: el estudiante aplica lo comprendido en una
+acción con consecuencia real y duradera. Es, por diseño, la estación de síntesis.
+
+\textbf{Materiales y recursos:} Frass del criadero, tierra, recipientes reutilizados, semillas de
+ciclo corto propias de la región \completar{[definir especies]}, palitas, regadera, marcadores, tarjetas
+grandes del ciclo, pasaportes.
+
+\textbf{Desarrollo de la actividad:}
+
+\begin{enumerate}
+	\item (5 min) Pregunta ancla, Mi pregunta y presentación del frass.
+	\item (8--10 min) Armar el ciclo entre todos. Perfil A (La ronda del ciclo): cada estudiante
+		recibe una tarjeta del ciclo y el grupo debe ordenarse físicamente en círculo. Perfil B
+		(Lineal vs.\ circular): dos equipos arman con tarjetas el modelo lineal y el circular, y debaten cuál describe mejor el manejo de residuos. Perfil C: sobre un papelógrafo se dibuja
+		la finca típica y el grupo ubica dónde entra la mosca soldado.
+	\item (12--15 min) Siembra con frass en recipiente reutilizado, rotulado con nombre y fecha.
+	\item (5 min) Mini-reto, sello final y Mi pregunta.
+	\item Paso al cierre integrador de la ruta.
+\end{enumerate}
+
+\textbf{Evaluación del proceso:} Lista de cotejo (ubica correctamente su tarjeta o argumenta en
+el debate; realiza la siembra completa; completa el mini-reto).
+
+\begin{table}[H]
+\centering
+\caption{Rúbrica de evaluación --- Estación 4}
+\label{tab:rubrica-e4}
+\begin{tabular}{p{3.5cm}p{3.3cm}p{3.3cm}p{3.3cm}}
+\toprule
+\textbf{Criterio} & \textbf{Nivel inicial} & \textbf{Nivel en proceso} & \textbf{Nivel logrado} \\
+\midrule
+Comprensión del ciclo & No comprende circularidad & Comprende parcialmente & Explica claramente el ciclo completo \\
+Siembra y cuidado & No realiza la siembra & Realiza siembra con apoyo & Realiza siembra de forma independiente \\
+Aplicabilidad a finca & No ve conexión & Ve conexión parcial & Identifica aplicaciones claras \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Retroalimentación:} Lectura colectiva del ciclo en voz alta con corrección de los eslabones
+confusos; comentario individual sobre el diagrama al sellar.
+
+\textbf{Reflexión:} ¿Qué residuo de tu casa podría entrar a este ciclo mañana mismo? ¿Qué
+harías tú con él?
+
+\subsection{Cierre integrador de la ruta}
+
+Al finalizar la cuarta estación se realiza el cierre (10--15 minutos), que constituye la evaluación
+integradora de la experiencia:
+
+\begin{enumerate}
+	\item \textbf{El ciclo completo:} Cada estudiante completa la página final del pasaporte ---un
+		esquema circular con cuatro espacios--- reconstruyendo el recorrido: qué ocurrió en cada
+		estación y cómo se conecta con la siguiente (con dibujos en el perfil A; con conceptos
+		en el perfil B; en versión oral y colectiva en el perfil C).
+	\item \textbf{Rutina Antes pensaba\ldots Ahora pienso\ldots:} Rutina de pensamiento visible en la que cada estudiante escribe o dice qué pensaba de las moscas y los residuos antes de la ruta y qué piensa ahora.
+	\item \textbf{Ronda Me llevo / Dejo:} En círculo, cada participante dice una cosa que se lleva y
+		una que deja.
+	\item \textbf{Perfil C --- Plan de aplicación y cambio más significativo:} Cada participante
+		formula en voz alta su plan y relata el cambio o descubrimiento más importante que le dejó el recorrido.
+	\item \textbf{Sello de graduación (opcional) y entrega definitiva del pasaporte,} que viaja a las
+		casas y extiende la experiencia a las familias.
+\end{enumerate}
+
+% ============================================================================
+\section{Sistema transversal de evaluación, retroalimentación y reflexión}
+
+\subsection{El pasaporte como instrumento de evaluación}
+
+El pasaporte de la metamorfosis es una libreta de ocho páginas que cada estudiante
+recibe en la primera estación y conserva al final. Contiene: portada con identificación; una
+página por estación con (a) el espacio del sello, (b) un mini-reto que se responde al cerrar
+la actividad y (c) la casilla Mi pregunta; y la página final ``El ciclo completo''.
+
+El pasaporte se adapta al perfil: la versión A privilegia el dibujo (draw-and-write), la
+versión B incluye los campos de registro y diagrama, y la versión C es predominantemente
+gráfica ---no asume lectoescritura--- y admite que la evidencia sea oral, registrada por la
+persona facilitadora.
+
+La regla central del instrumento es que el sello no certifica asistencia sino aprendizaje: se otorga únicamente al completar el mini-reto (o su evidencia oral equivalente en el
+perfil C), que la persona facilitadora revisa y retroalimenta en el momento.
+
+\subsection{Momentos e instrumentos de evaluación}
+
+El sistema distingue tres momentos:
+
+\begin{enumerate}
+	\item \textbf{Evaluación diagnóstica (estación 1):} Juego ¿Mito o verdad? con tarjetas semáforo, que revela los saberes y concepciones previas del grupo. Complementariamente, puede aplicarse un mapa de significado personal adaptado (Personal Meaning Mapping): antes de iniciar, cada estudiante escribe o dibuja todo lo que le evoca la palabra ``mosca'' (perfil A) o ``residuos'' (perfil B).
+	\item \textbf{Evaluación formativa (estaciones 1--4):} Mini-retos del pasaporte y listas de cotejo de la persona facilitadora, cuyos criterios alimentan las rúbricas de tres niveles de cada estación.
+	\item \textbf{Evaluación de cierre:} Página ``El ciclo completo'' del pasaporte y rutina ``Antes pensaba\ldots Ahora pienso\ldots''. Si se aplicó el mapa de significado inicial, se repite al cierre: la comparación entre ambos mapas es la medida más directa de la apropiación de conceptos.
+\end{enumerate}
+
+\subsection{Lineamientos de retroalimentación}
+
+\begin{itemize}
+	\item \textbf{Inmediata y específica:} Al revisar cada mini-reto se señala una fortaleza y un aspecto
+		por profundizar.
+	\item \textbf{Tejida entre estaciones:} Al iniciar cada estación se retoman una o dos ``Mi pregunta''
+		de la estación anterior, mostrando que las preguntas de los estudiantes orientan el
+		recorrido.
+	\item \textbf{Colectiva y sin señalamientos:} Los errores frecuentes se corrigen con el grupo completo, nunca exponiendo individuos.
+	\item \textbf{Sin calificación numérica durante la ruta:} La evaluación es formativa; la evidencia
+		queda en el pasaporte y en las listas de cotejo.
+\end{itemize}
+
+\subsection{La ruta como fuente de datos para investigación}
+
+Los instrumentos anteriores producen, sin carga adicional para la experiencia, un conjunto
+de datos analizable para la sistematización de la implementación y para una eventual publicación:
+
+\begin{table}[H]
+\centering
+\caption{Síntesis de instrumentos, evidencias y análisis posible}
+\label{tab:datos}
+\begin{tabular}{p{2.8cm}p{3cm}p{4cm}}
+\toprule
+\textbf{Instrumento} & \textbf{Evidencia que produce} & \textbf{Análisis posible} \\
+\midrule
+Mapa de significado (pre/post) & Vocabulario, conceptos y actitudes evocados & Comparación pre/post de número y tipo de conceptos \\
+Mini-retos del pasaporte & Dibujos rotulados, secuencias, registros, diagramas & Rúbrica de 3 niveles por estación \\
+Mi pregunta & Preguntas espontáneas de los estudiantes & Clasificación temática y por demanda cognitiva \\
+El ciclo completo & Reconstrucción integrada del recorrido & Clasificación en 3 niveles (completo/fragmentado/incompleto) \\
+Antes pensaba / Ahora pienso & Enunciados de cambio conceptual & Codificación cualitativa de tipos de cambio \\
+Listas de cotejo & Participación y desempeño observado & Frecuencias; funcionamiento pedagógico \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\completar{Definir con el comité o la dirección del proyecto los aspectos
+éticos de la toma de datos: anonimización de pasaportes, consentimiento
+informado de acudientes, y autorización de registro fotográfico.}
+
+% ============================================================================
+\section{Referencias}
+
+\begin{thebibliography}{99}
+
+% ---------- Biología de Hermetia illucens (fuentes revisadas por pares) ----------
+\bibitem{barros2019}
+Barros, L. M. et al. (2019). Morphological description of the immature stages
+of \textit{Hermetia illucens} (Linnaeus, 1758) (Diptera: Stratiomyidae).
+\textit{Microscopy Research and Technique}. https://doi.org/10.1002/jemt.23184
+
+\bibitem{bertinetti2019}
+Bertinetti, C., Samayoa, A. C., \& Hwang, S.-Y. (2019). Effects of feeding
+adults of \textit{Hermetia illucens} (Diptera: Stratiomyidae) on longevity,
+oviposition, and egg hatchability: Insights into optimizing egg production.
+\textit{Journal of Insect Science}, 19(1), 19.
+https://doi.org/10.1093/jisesa/iey129
+
+\bibitem{bruno2019}
+Bruno, D. et al. (2019). Structural and functional characterization of
+\textit{Hermetia illucens} larval midgut. \textit{Frontiers in Physiology},
+10, 204. https://doi.org/10.3389/fphys.2019.00204
+
+\bibitem{hoc2019}
+Hoc, B., Genva, M., Fauconnier, M.-L., Lognay, G., Francis, F., \&
+Caparros Megido, R. (2019). Optimization of black soldier fly
+(\textit{Hermetia illucens}) artificial reproduction. \textit{PLoS ONE},
+14(4), e0216160. https://doi.org/10.1371/journal.pone.0216160
+
+\bibitem{meijer2021}
+Meijer, N. et al. (2021). Effects of insecticides on mortality, growth and
+bioaccumulation in black soldier fly (\textit{Hermetia illucens}) larvae.
+\textit{PLoS ONE}, 16(4), e0249362.
+https://doi.org/10.1371/journal.pone.0249362
+
+\bibitem{pazmino2023}
+Pazmi\~no-Palomino, A., Reyes-Puig, C., \& Del Hierro, A. G. (2023). How could
+climate change influence the distribution of the black soldier fly,
+\textit{Hermetia illucens} (Linnaeus) (Diptera, Stratiomyidae)?
+\textit{Biodiversity Data Journal}, 11, e90146.
+https://doi.org/10.3897/BDJ.11.e90146
+
+\bibitem{rebora2024}
+Rebora, M. et al. (2024). Sexual dimorphism in the structural colours of the
+wings of the black soldier fly (BSF) \textit{Hermetia illucens} (Diptera:
+Stratiomyidae). \textit{Scientific Reports}, 14, 19365.
+https://doi.org/10.1038/s41598-024-70684-0
+
+\bibitem{rismayani2024}
+Rismayani, D., Aulia, A., Nopiyanti, T., Rahayu, R., \& Idris, M. (2024).
+Biology of black soldier fly (\textit{Hermetia illucens}) and utilization of
+its waste (maggot frass) for plant growth: A literature review.
+\textit{Jurnal Biologi Tropis}, 24(3), 273--291.
+https://doi.org/10.29303/jbt.v24i3.7226
+
+\bibitem{seyedalmoosavi2022}
+Seyedalmoosavi, M. M., Mielenz, M., Veldkamp, T., Da\c{s}, G., \& Metges,
+C. C. (2022). Growth efficiency, intestinal biology, and nutrient utilization
+and requirements of black soldier fly (\textit{Hermetia illucens}) larvae
+compared to monogastric livestock species: A review. \textit{Journal of Animal
+Science and Biotechnology}, 13, 31. https://doi.org/10.1186/s40104-022-00682-7
+
+\bibitem{sharanabasappa2019}
+Sharanabasappa, Srikanth, B. H., Maruthi, M. S., \& Pavithra, H. B. (2019).
+Biology of black soldier fly \textit{Hermetia illucens} (L.) (Diptera:
+Stratiomyidae) on muskmelon fruit. \textit{Indian Journal of Entomology},
+81(1), 153--155. https://doi.org/10.5958/0974-8172.2019.00012.9
+
+\bibitem{stahls2020}
+St\aa hls, G., Meier, R., Sandrock, C., Hauser, M., \v{S}a\v{s}i\'c Zori\'c,
+L. et al. (2020). The puzzling mitochondrial phylogeography of the black
+soldier fly (\textit{Hermetia illucens}), the commercially most important
+insect protein species. \textit{BMC Evolutionary Biology}, 20, 60.
+https://doi.org/10.1186/s12862-020-01627-2
+
+\bibitem{del2021}
+Del Hierro, A. G. et al. (2021). \textit{Hermetia illucens} as a sustainable
+and high-quality source of biomass for animal and human nutrition. Journal of
+Insects as Food and Feed, 7(4), 401--415.
+
+% ---------- Marco teórico y pedagogía ----------
+\bibitem{davies2005}
+Davies, R., \& Dart, J. (2005). \textit{The `Most Significant Change' (MSC)
+technique: A guide to its use}. Guía metodológica de libre distribución.
+
+\bibitem{delgadillo2020}
+Delgadillo Cely, I. (2020). El aula viva: una pedagog\'ia ancestral.
+\textit{Noria Investigaci\'on Educativa}, 1(5), 77--93.
+https://doi.org/10.14483/25905791.16482
+
+\bibitem{falk1998}
+Falk, J. H., Moussouri, T., \& Coulson, D. (1998). The effect of visitors'
+agendas on museum learning. \textit{Curator: The Museum Journal}, 41(2),
+107--120.
+
+\bibitem{falk2003}
+Falk, J. H. (2003). Personal meaning mapping. En G. Caban, C. Scott, J. Falk
+\& L. Dierking (Eds.), \textit{Museums and creativity: A study into the role
+of museums in design education}. Museo de Arte de San Francisco.
+
+\bibitem{freire1970}
+Freire, P. (1970). \textit{Pedagogía del oprimido}. Siglo XXI Editores.
+
+\bibitem{knowles1980}
+Knowles, M. S. (1980). \textit{The modern practice of adult education: From
+pedagogy to andragogy} (ed.\ revisada). Cambridge University Press.
+
+\bibitem{knowles1984}
+Knowles, M. S. (1984). \textit{Andragogy in action: Applying modern
+principles of adult learning}. Jossey-Bass.
+
+\bibitem{kolb1984}
+Kolb, D. A. (1984). \textit{Experiential learning: Experience as the source of
+learning and development}. Prentice Hall.
+
+\bibitem{lave1991}
+Lave, J., \& Wenger, E. (1991). \textit{Situated learning: Legitimate
+peripheral participation}. Cambridge University Press.
+
+\bibitem{ritchhart2011}
+Ritchhart, R., Church, M., \& Morrison, K. (2011). \textit{Making thinking
+visible: How to promote engagement, understanding, and independence for all
+learners}. Jossey-Bass.
+
+\bibitem{pearce1990}
+Pearce, D. W., \& Turner, R. K. (1990). \textit{Economics of natural resources
+and the environment}. Johns Hopkins University Press.
+
+\bibitem{tilden1957}
+Tilden, F. (1957). \textit{Interpreting our heritage}. University of North
+Carolina Press.
+
+\bibitem{unesco1977}
+Organizaci\'on de las Naciones Unidas para la Educaci\'on, la Ciencia y la
+Cultura, \& Programa de las Naciones Unidas para el Medio Ambiente. (1977).
+\textit{Conferencia Intergubernamental sobre Educaci\'on Ambiental: Informe
+final}. Tbilisi, 14--26 de octubre de 1977. UNESCO.
+
+\bibitem{sauve2005}
+Sauv\'e, L. (2005). Una cartograf\'ia de corrientes en educaci\'on ambiental.
+Revista de Educación Ambiental.
+
+\end{thebibliography}
+
+% ============================================================================
+\appendix
+\section{Anexos}
+
+\completar{Ej.: formatos de evaluación en blanco para imprimir, mapa de la
+ruta en tamaño completo, ficha de consentimiento de registro fotografico,
+pasaporte de estaciones para los participantes, protocolos de bioseguridad,
+etc. (opcional, ajustar según necesidad real del proyecto).}
+
+\end{document}

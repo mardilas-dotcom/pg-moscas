@@ -1,0 +1,341 @@
+/**
+ * Description
+ * @param {trackObject,featureObject,divObject}
+ * @returns {container}
+ */
+
+function brachyMutantPopup( track,feature,div){
+    var thisB = this;
+
+    var container = container || dojo.create('div', { className: 'popupcontainer', innerHTML: '' } );
+
+    thisB._renderMutantCoreDetails( container, track, feature, div );
+
+    thisB._renderSnpEff(container, track, feature, div);
+
+    return container;
+}
+
+function _renderMutantCoreDetails(parentElement, track, feature, div) {
+    var thisB = this;
+
+    var name = feature.get("Name");
+    var position = feature.get('Seq_id')+":"+feature.get('Start')+".."+feature.get('End');
+    var plate = feature.get("Plate");
+    var mutantLine = feature.get("Mutantline");
+    var refAllele = feature.get("Refallele");
+    var altAllele = feature.get("Altallele");
+    var wtReads = feature.get("Wtreads");
+    var mutantReads = feature.get("Mutantreads");
+    var readRatio = feature.get("Readratio");
+    var zygosity = feature.get("Zygosity");
+
+    var coreDetails = dojo.create('div', { className: 'core' }, parentElement );
+    coreDetails.innerHTML += '<h2 class="sectiontitle">Site: '+name+'</h2>';
+
+    var fmt = dojo.hitch( this, 'renderField', coreDetails );
+    fmt("Position", position+' ('+zygosity+')');
+    fmt("Mutant Line", mutantLine+' ('+plate+')');
+    fmt("Ref Allele", refAllele);
+    fmt("Alt Allele", altAllele);
+    fmt("WT Reads", wtReads);
+    fmt("Mutant Reads", mutantReads);
+    fmt("Mutant/WT Read Ratio", readRatio);
+    coreDetails.innerHTML  += '<p>Mutant line abbreviations indicate mutagen source:<br/>NaN = sodium azide; EMS = ethyl methanesulfonate; FNR = fast neutron radiation</p><p>For more information and ordering instructions see:<br/><a href="http://jgi.doe.gov/our-science/science-programs/plant-genomics/brachypodium/" target="_new">http://jgi.doe.gov/our-science/science-programs/plant-genomics/brachypodium/</a></p>';
+}
+
+
+function renderField( parentElement, title, value ) {
+    var thisB = this;
+
+    var fieldContainer = dojo.create(
+				     'div',
+				     { className: 'field_container',
+				       innerHTML: '<h2 class="field">'+title+'</h2>'
+				     }, parentElement );
+    var valueContainer = dojo.create(
+				     'div',
+				     { className: 'value_container '
+				     }, fieldContainer );
+    var valueDiv = dojo.create('div', { className: "value", innerHTML: value }, valueContainer);
+}
+
+/**
+ * Description
+ * @param {containerObject, trackObject, featureObject, divObject}
+ * @returns {containerObject}
+ */
+function _renderSnpEff(parentElement, track, feature, div) {
+    var thisB = this;
+
+    var effArray = feature.get("Effect");
+    var lofArray = feature.get("Lof");
+    var nmdArray = feature.get("Nmd");
+
+    if( effArray && typeof effArray == 'string') {
+	effArray = [effArray];
+    }
+    if( lofArray && typeof lofArray == 'string') {
+	lofArray = [lofArray];
+    }
+    if( nmdArray && typeof nmdArray == 'string') {
+	nmdArray = [nmdArray];
+    }
+
+    // get variants and coerce to an array
+    var alt = feature.get('Altallele');
+    if( alt &&  typeof alt == 'string' ) {
+	alt = [alt];
+    }
+
+    function render( underlyingRefSeq ) {
+        var refseq = underlyingRefSeq ? underlyingRefSeq : 'ref';
+
+	if (effArray && effArray.length > 0) {
+	    var effContainer = dojo.create(
+                'div',
+		{ className: 'snpeff',
+                  innerHTML: '<h2 class="sectiontitle">SnpEff Variant Annotation:</h2>'
+                },
+		parentElement );
+
+            var haveLongSeq = false;
+	    if (refseq.length > 5) {
+	        haveLongSeq = true;
+	    }
+	    for (var i = 0, len = alt.length; i < len; i++) {
+	        if ( alt[i].match( /\./ ) ) next;
+		if ( alt[i].length > 5) {
+		    haveLongSeq = true;
+		}
+	    }
+
+	    // pull out SnpEff columns (between single quotes in the EFF header metadata)
+	    var columnPrototype = "Effect ( Effect_Impact | Functional_Class | Codon_Change | Amino_Acid_change| Amino_Acid_length | Gene_Name | Transcript_BioType | Gene_Coding | Transcript_ID | Exon_Rank  | Genotype [ | ERRORS | WARNINGS ] )";
+
+	    /** old expect string: Predicted effects for this variant.Format: 'Effect ( Effect_Impact | Functional_Class | Codon_Change | Amino_Acid_change| Amino_Acid_length | Gene_Name | Transcript_BioType | Gene_Coding | Transcript_ID | Exon  | GenotypeNum [ | ERRORS | WARNINGS ] )'
+                1) capture everything after the left paranthesis
+                2) remove everthing after the left bracket
+                3) split on the remaining pipe chars
+                (We ignore any ERROR or WARNING columns)
+	    or lately (SnpEff v4.3i):
+	    new expect string: Predicted effects for this variant.Format: 'Effect ( Effect_Impact | Functional_Class | Codon_Change | Amino_Acid_Change| Amino_Acid_length | Gene_Name | Transcript_BioType | Gene_Coding | Transcript_ID | Exon_Rank  | Genotype [ | ERRORS | WARNINGS ] )' 
+	    meaning we no longer necessarily capture GenotypeNum nor need to convert 0 to ref allele, 1 to first alt, etc.
+	    */
+	    var headerColumns = columnPrototype.split('(')[1].split('[')[0].split('|');;
+	    //console.log(headerColumns);
+
+	    var snpEffColumns = new Array();
+	    var snpEffColumnDataCounts = new Array();
+	    // to convert 0/1 to ref/alt etc. if still that old style snpeff data
+	    var GenotypeNumColumn = 0;
+	    // to hide Gene_Name column from display
+	    var GeneNameColumn = 0;
+	    // to hide Transcript_BioType and Gene_Coding columns (always blank or "protein_coding" and "CODING" values for Phytozome running snpeff on gene model GFF3 )
+	    var TranscriptBioTypeColumn = 0;
+	    var GeneCodingColumn = 0;
+
+	    var columnCount = 0;
+	    for (var col in headerColumns) {
+	        if ((/Genotype\_*Num/).test(headerColumns[col]) == true) {
+		    GenotypeNumColumn = columnCount;
+		    snpEffColumns[col] = "Genotype";
+		}
+		else if ((/Gene_Name/).test(headerColumns[col]) == true) {
+		    GeneNameColumn = columnCount;
+		    snpEffColumns[col] = "Gene Name";
+		}
+		else if ((/Transcript_BioType/).test(headerColumns[col]) == true) {
+		    TranscriptBioTypeColumn = columnCount;
+		    snpEffColumns[col] = "Transcript BioType";
+		}
+		else if ((/Gene_Coding/).test(headerColumns[col]) == true) {
+		    GeneCodingColumn = columnCount;
+		    snpEffColumns[col] = "Gene Coding";
+		}
+		else {
+		    snpEffColumns[col] = headerColumns[col];
+		}
+		snpEffColumnDataCounts[col] = 0;
+		columnCount += 1;
+	    }
+
+	    // count columns with data, so we can skip display of completely empty columns; some new exceptions detailed below
+	    var haveLongEffect = false;
+	    var effectCharLimit = 11;
+	    var haveLongDataColumns = false;
+	    var haveLongHiddenDataColumns = false;
+	    var annotationCharLimit = 8;
+	    for ( var i in effArray ) {
+	        var line = effArray[i].split('(');
+		var effect = line[0];
+		// only consider this line effect long if it exceeds char limit and is not compound like SPLICE_SITE_DONOR+INTRON
+		var compoundEffect = Boolean( (/\+/).test(effect) );
+		if (! haveLongEffect && effect.length > effectCharLimit && ! compoundEffect) { haveLongEffect = true; }
+		var detailArray = line[1].split('|');
+		for ( var c in detailArray ) {
+		    if ( detailArray[c] != "" ) {
+			var hiddenColumn = Boolean( c == GeneNameColumn || c == TranscriptBioTypeColumn || c == GeneCodingColumn);
+			if (hiddenColumn) {
+			    haveLongHiddenDataColumns = true;
+			}
+			else {
+			    // don't count column 8 (Transcript Id)
+			    if (! haveLongDataColumns && c != 8 && detailArray[c].length > annotationCharLimit ) {
+			        haveLongDataColumns = true;
+			    }
+			}
+			snpEffColumnDataCounts[c] += 1;
+		    }
+		}
+	    }
+
+	    // render LOF and NMD tables first, if any
+	    if ( (lofArray && lofArray.length > 0) || (nmdArray && nmdArray.length > 0)) {
+		var lofScrollableElement = dojo.create('div', { style: "overflow: scroll; width: 650px; border: 2px solid;" }, effContainer );
+		var lofTableElement = dojo.create('table', { }, lofScrollableElement );
+		console.log(lofArray);
+		if ( lofArray.length > 0) {
+		    var lofHeaderLine = dojo.create( 'tr', {}, lofTableElement );
+		    dojo.create('th', { className: 'header', innerHTML: "LOSS OF FUNCTION:&nbsp;" }, lofHeaderLine );
+		    dojo.create('th', { className: 'header', innerHTML: "Gene" }, lofHeaderLine );
+		    dojo.create('th', { className: 'header', innerHTML: "ID" }, lofHeaderLine );
+		    dojo.create('th', { className: 'header', innerHTML: "# Transcripts" }, lofHeaderLine );
+		    dojo.create('th', { className: 'header', innerHTML: "Fraction Affected" }, lofHeaderLine );
+
+		    for ( var i in lofArray ) {
+		        /* each line is like (GAB4|ENSG00000215568|4|0.25) so columns are read into the
+		           1) capture everything after the left paranthesis
+		           2) remove everthing before the right paranthesis
+		           3) split on the remaining pipe chars */
+			var detailArray = lofArray[i].split('(')[1].split(')')[0].split('|');
+
+			var tr = dojo.create( 'tr', {}, lofTableElement );
+			dojo.create('td', { innerHTML: "&nbsp;" }, tr );
+			for ( var c in detailArray ) {
+			    dojo.create('td', { className: 'snpEffDetail', innerHTML: detailArray[c] }, tr );
+			}
+		    }
+		}
+		if ( nmdArray.length > 0) {
+		    var nmdHeaderLine = dojo.create( 'tr', {}, lofTableElement );
+		    dojo.create('th', { className: 'header', innerHTML: "NONSENSE MEDIATED DECAY:&nbsp;" }, nmdHeaderLine );
+		    dojo.create('th', { className: 'header', innerHTML: "Gene" }, nmdHeaderLine );
+		    dojo.create('th', { className: 'header', innerHTML: "ID" }, nmdHeaderLine );
+		    dojo.create('th', { className: 'header', innerHTML: "# Transcripts" }, nmdHeaderLine );
+		    dojo.create('th', { className: 'header', innerHTML: "Fraction Affected" }, nmdHeaderLine );
+
+		    for ( var i in nmdArray ) {
+		        /* each line is like (GAB4|ENSG00000215568|4|0.25) so columns are read into the
+		           1) capture everything after the left paranthesis
+		           2) remove everthing before the right paranthesis
+		           3) split on the remaining pipe chars */
+			var detailArray = nmdArray[i].split('(')[1].split(')')[0].split('|');
+
+			var tr = dojo.create( 'tr', {}, lofTableElement );
+			dojo.create('td', { innerHTML: "&nbsp;" }, tr );
+			for ( var c in detailArray ) {
+			    dojo.create('td', { className: 'snpEffDetail', innerHTML: detailArray[c] }, tr );
+			}
+		    }
+		}
+		dojo.create('br', {}, effContainer );
+	    }
+
+	    // regular SnpEff table
+	    var scrollableElement = dojo.create('div', { style: "overflow: scroll; width: 650px; border: 2px solid;" }, effContainer );
+	    var tableElement = dojo.create('table', { id: "snpEffAnnotTable" }, scrollableElement );
+	    var headerLine = dojo.create( 'tr', {}, tableElement );
+	    dojo.create('th', { className: 'header', innerHTML: "Effect" }, headerLine );
+
+	    var totalDisplayColumnCount = 0;
+	    var headerColumnCount = 0;
+	    for( var c = 0; c < snpEffColumns.length; c++ ) {
+	        var hiddenColumn = Boolean( headerColumnCount == GeneNameColumn || headerColumnCount == TranscriptBioTypeColumn || headerColumnCount == GeneCodingColumn);
+		if ( snpEffColumnDataCounts[c] > 0 && ! hiddenColumn ) {
+		    var columnName = snpEffColumns[c].replace(/_/g, ' ');
+		    dojo.create('th', { className: 'header', innerHTML: columnName }, headerLine );
+		    totalDisplayColumnCount++;
+		}
+		headerColumnCount += 1;
+	    }
+            
+	    for ( var i in effArray ) {
+	        var tr = dojo.create( 'tr', {}, tableElement );
+		var line = effArray[i].split('(');
+		var effect = line[0];
+		if (effect.length > effectCharLimit) {
+		    if ((/\+/).test(effect) == true) {
+		        effect = effect.replace(/\+/g, '<br/>+  ');
+			dojo.create('td', { className: 'effect', innerHTML: effect }, tr );
+		    }
+		    else {
+		        dojo.create('td', { className: 'effectLong', title: effect, innerHTML: effect.substr(0, effectCharLimit)+'...' }, tr );
+		    }
+		} else {
+		    dojo.create('td', { className: 'effect', innerHTML: effect }, tr );
+		}
+                
+		var details = line[1].substring(0, line[1].length - 1);
+		var detailArray = details.split('|');
+		if ( detailArray.length < snpEffColumns.length) {
+		    dojo.create('td', { className: 'parseError', colspan: totalDisplayColumnCount, innerHTML: "<i>error: returned " + detailArray.length + " columns</i></td></tr>" }, tr );
+		}
+		else {
+ 		    var columnCount = 0;
+		    for ( var c in snpEffColumns ) {
+		        var hiddenColumn = Boolean( columnCount == GeneNameColumn || columnCount == TranscriptBioTypeColumn || columnCount == GeneCodingColumn);
+			if ( snpEffColumnDataCounts[c] > 0 && ! hiddenColumn ) {
+			    if ( columnCount == GenotypeNumColumn ) {
+			        if ( haveLongSeq ) {
+				    dojo.create('td', { className: 'snpEffDetailLong '+snpEffColumns[c], title: detailArray[c], innerHTML: detailArray[c] }, tr );
+				} else {
+				    dojo.create('td', { className: 'snpEffDetail '+snpEffColumns[c], innerHTML: detailArray[c] }, tr );
+				}
+			    } else {
+			        if (c !=5 && c != 8 && detailArray[c].length > annotationCharLimit) {
+				    var detailShort = detailArray[c].substr(0, annotationCharLimit)+"...";
+				    dojo.create('td', { className: 'snpEffDetailLong '+snpEffColumns[c], title: detailArray[c], innerHTML: detailShort }, tr );
+				} else {
+				    dojo.create('td', { className: 'snpEffDetail '+snpEffColumns[c], innerHTML: detailArray[c] }, tr );
+				}
+			    }
+			}
+			if (detailArray.length == (snpEffColumns.length - 1) ) {
+                            dojo.create('td', { className: snpEffColumns[c], innerHTML: '&nbsp;' }, tr );
+			}
+			columnCount += 1;
+		    }
+		}
+	    }
+
+	    if ( haveLongEffect || haveLongDataColumns ) {
+	        dojo.create('p', { innerHTML: 'Note: long text annotations have been truncated (grey entries in the table above). Hover over the shortened version to view the full term.' }, effContainer );
+	    }
+	    if (document.getElementById("snpEffAnnotTable").offsetWidth > 650) {
+		dojo.create('p', { innerHTML: "Note: scroll right to view additional SnpEff columns"}, effContainer );
+	    }
+	} else {
+	    dojo.create('div',
+                    { className: 'snpeff',
+                      innerHTML: 'NOTE: No SnpEff annotation was produced for this mutation site'
+                    },
+		    parentElement );
+	}
+    };
+
+    track.browser.getStore('refseqs', function( refSeqStore ) {
+        if( refSeqStore ) {
+            refSeqStore.getReferenceSequence({
+                ref: track.refSeq.name,
+                start: feature.get('start'),
+                end: feature.get('end')
+            },
+            render,
+            function() { render(); });
+        }
+        else {
+            render();
+        }
+    });
+}

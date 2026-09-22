@@ -1,0 +1,16 @@
+#GenomeBrowser, .dijit, .dijitDialog {
+    font-family: Univers,Trebuchet MS,Helvetica,Arial,sans-serif !important;
+    font-weight: normal !important;
+}
+
+#top-chrome #menu-controls ul li {
+    font-size: 1em;
+}
+
+#top-chrome #menu-controls > ul > li {
+    font-size: 1.465em;
+}
+
+#footer #footer-links > li {
+    font-size: 1.340em;
+}

@@ -1,0 +1,72 @@
+/**
+ * Description
+ * @param {trackObject,featureObject,divObject}
+ * @returns {container}
+ */
+
+function brachyTDNATextColor( feature ) {
+    var returnColor = 'darkgray';
+
+    var isSingleMatch = false;
+
+    var gffSingle = feature.get('Singlelinematch');
+    if ( gffSingle == 1 ) {
+	returnColor = 'forestgreen';
+    }
+    else {
+        // some versions of this track data are missing "Singlelinematch" despite having a single line, so try a count lines attribute instead, if that exists
+	var lines = feature.get('Lines');
+	if ( lines && typeof lines == 'object' && 'values' in lines )
+	    lines = lines.values;
+	if( lines && ! Array.isArray( lines ) )
+	    lines = [lines];
+        if ( lines.length == 1) { returnColor = 'forestgreen'; }
+    }
+    return returnColor;
+}
+
+function brachyTDNAPopup( track,feature,div ){
+    var thisB = this;
+
+    var container = container || dojo.create('div', { className: 'popupcontainer', innerHTML: '' } );
+
+    thisB._renderCoreDetails( container, track, feature, div );
+
+    return container;
+}
+
+function _renderCoreDetails(parentElement, track, feature, div) {
+    var thisB = this;
+
+    var name = feature.get('Name');
+    var position = feature.get('Seq_id')+":"+feature.get('Start')+".."+feature.get('End');
+    var lines = feature.get('Lines');
+    if ( lines && typeof lines == 'object' && 'values' in lines )
+	lines = lines.values;
+
+    var coreDetails = dojo.create('div', { className: 'core' }, parentElement );
+    coreDetails.innerHTML += '<h2 class="sectiontitle">'+name+'</h2>';
+
+    var fmt = dojo.hitch( this, 'renderField', coreDetails );
+    fmt("Site: ", position);
+    fmt("Lines: ", lines);
+
+    var moreInfo = dojo.create('p', {}, coreDetails);
+
+    moreInfo.innerHTML = 'For more information and to order lines visit:<br/><a href="http://jgi.doe.gov/our-science/science-programs/plant-genomics/brachypodium/brachypodium-t-dna-collection/" target="_new">http://jgi.doe.gov/our-science/science-programs/plant-genomics/brachypodium/brachypodium-t-dna-collection/</a><br/><br/>Reference:<br/>Bragg JN, Wu J, Gordon SP, Guttman ME, Thilmony R, Lazo GR, et al. (2012)<br/>Generation and Characterization of the Western Regional Research Center Brachypodium T-DNA Insertional Mutant Collection.<br/>PLoS ONE 7(9): e41916. doi:10.1371/journal.pone.0041916<br/><a href="http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0041916" target="_new">http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0041916</a>';
+}
+
+function renderField( parentElement, title, value ) {
+    var thisB = this;
+
+    var fieldContainer = dojo.create(
+				     'div',
+				     { className: 'field_container',
+				       innerHTML: '<h2 class="field">'+title+'</h2>'
+				     }, parentElement );
+    var valueContainer = dojo.create(
+				     'div',
+				     { className: 'value_container '
+				     }, fieldContainer );
+    var valueDiv = dojo.create('div', { className: "value", innerHTML: value }, valueContainer);
+}
